@@ -72,7 +72,7 @@ Sizing:Plant,
 Schedule:Compact,
   <%= name %> Operation Schedule,  !- Name
   On/Off,                  !- Schedule Type Limits Name
-<%= operation_schedule %>;
+  <%= operation_schedule %>;
 
 CondenserLoop,
   <%= name %>,  !- Name
@@ -155,7 +155,7 @@ SetpointManager:FollowOutdoorAirTemperature,
 <% if (heat_addition)
  iv_control_scheme1_obj_type = "PlantEquipmentOperation:Uncontrolled"
 else
-  iv_control_scheme1_obj_type = "PlantEquipmentOperation:CoolingLoad"
+ iv_control_scheme1_obj_type = "PlantEquipmentOperation:CoolingLoad"
 end %>
 
 CondenserEquipmentOperationSchemes,
@@ -165,15 +165,19 @@ CondenserEquipmentOperationSchemes,
   <%= name %> Operation Schedule;  !- Control Scheme 1 Schedule Name
 
 <% if (heat_addition) %>
+
 PlantEquipmentOperation:Uncontrolled,
   <%= name %> Operation Scheme,  !- Name
   <%= name %> Equipment List;  !- Priority Control 1 Equipment List Name
+
 <% else %>
+
 PlantEquipmentOperation:CoolingLoad,
   <%= name %> Operation Scheme,  !- Name
   0.0,                     !- Load Range 1 Lower Limit {W}
   1000000000000,           !- Load Range 1 Upper Limit {W}
   <%= name %> Equipment List;  !- Priority Control 1 Equipment List Name
+
 <% end %>
 
 <% towerlist = ""
@@ -192,14 +196,14 @@ if num_towers > 1
   elsif (tower_type == "SINGLESPEED")
     towerlist << "CoolingTower:SingleSpeed,\n"
   end
-  name + " Cooling Tower + num_towers.to_s
+  towerlist << name + " Cooling Tower "+ num_towers.to_s
 else
   if (tower_type == "VARIABLESPEED")
     towerlist << "CoolingTower:VariableSpeed,\n"
-  elsif (tower_type == "SINGLESPEED") %>
+  elsif (tower_type == "SINGLESPEED")
     towerlist << "CoolingTower:SingleSpeed,\n"
   end
-  name + " Cooling Tower"
+  towerlist << name + " Cooling Tower"
 end %>
 
 
@@ -208,8 +212,8 @@ CondenserEquipmentList,
   <%= towerlist %>;  !- Equipment 1 Name
 
 <% branchlist = ""
-  if num_towers > 1 %>
-    for i in 1..num_towers %>
+  if num_towers > 1
+    for i in 1..num_towers
       branchlist << name + " Cooling Tower " + i.to_s + " Branch,\n"
     end
   else
@@ -355,11 +359,10 @@ CoolingTower:SingleSpeed,
   ,                        ! Outdoor Air Inlet Node Name
   FanCycling;             ! Capacity Control
 
-<% elsif (tower_type == "VARIABLESPEED") %>
-  <% if num_towers > 1 %>
-    <% for i in 1..num_towers %>
-
-     <% if model_type == "CoolToolsUserDefined"
+<% elsif (tower_type == "VARIABLESPEED")
+  if num_towers > 1
+    for i in 1..num_towers
+     if model_type == "CoolToolsUserDefined"
        model_coef_name = name + " CoolTools Performance"
      else
        model_coef_name = ""
@@ -595,16 +598,14 @@ Connector:Mixer,
   <%= name %> Supply Outlet Branch,  !- Outlet Branch Name
   <%= branchlist %>;  !- Outlet Branch 2 Name
 
-<%iv_branchlist = branch_names.join(" HR Demand Branch,\n")%>
+<% iv_branchlist = branch_names.join(" HR Demand Branch,\n")%>
  
 BranchList,
   <%= name %> Demand Branches,  !- Name
   <%= name %> Demand Inlet Branch,  !- Branch Name
-<%= iv_branchlist %> HR Demand Branch,
+  <%= iv_branchlist %> HR Demand Branch,
   <%= name %> Demand Bypass Branch,  !- Branch Name
   <%= name %> Demand Outlet Branch;  !- Branch Name
-
-
 
 Branch,
   <%= name %> Demand Inlet Branch,  !- Name

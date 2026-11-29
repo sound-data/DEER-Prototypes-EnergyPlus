@@ -57,6 +57,8 @@ Version, 22.2;
 !x!parameter "tstat_heat_temp2", :name => "Thermostat Heating Setpoint Temperature 2", :description => "Thermostat heating temperature setpoint 2",
 !x!  :default => 60['F'], :domain => Quantity
 !x!
+!x!parameter "setpoint_temp_schedule", :default => ""
+!x!
 !x!parameter "tstat_cool_sch", :name => "Thermostat Cooling Setpoint Schedule", :description => "Thermostat cooling temperature setpoint schedule",
 !x!  :default => "", :domain => String
 !x!# Schedule can include %1, %2 tags to substitute 'tstat_cool_temp1' and 'tstat_cool_temp2' parameters.

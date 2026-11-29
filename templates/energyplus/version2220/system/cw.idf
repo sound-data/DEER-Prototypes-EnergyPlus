@@ -211,8 +211,8 @@ CondenserEquipmentList,
   <%= towerlist %>;  !- Equipment 1 Name
 
 !x!<% branchlist = ""
-!x!  if num_towers > 1 %>
-!x!    for i in 1..num_towers %>
+!x!  if num_towers > 1
+!x!    for i in 1..num_towers
 !x!      branchlist << name + " Cooling Tower " + i.to_s + " Branch,\n"
 !x!    end
 !x!  else
@@ -359,11 +359,10 @@ CoolingTower:SingleSpeed,
   ,                        ! Outdoor Air Inlet Node Name
   FanCycling;             ! Capacity Control
 
-!x!<% elsif (tower_type == "VARIABLESPEED") %>
-!x!  <% if num_towers > 1 %>
-!x!    <% for i in 1..num_towers %>
-!x!
-!x!     <% if model_type == "CoolToolsUserDefined"
+!x!<% elsif (tower_type == "VARIABLESPEED")
+!x!  if num_towers > 1
+!x!    for i in 1..num_towers
+!x!     if model_type == "CoolToolsUserDefined"
 !x!       model_coef_name = name + " CoolTools Performance"
 !x!     else
 !x!       model_coef_name = ""
