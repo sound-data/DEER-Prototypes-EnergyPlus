@@ -246,7 +246,6 @@ group "hvac_zone", :prefix => "main_" do
   parameter "atu_reheat_coil_type", :default => "NONE"
   parameter "atu_reheat_control", :default => nil
   #TRC - SWSV017-01 measure: adding variable to parametrize OA economizer control type and adjusting cooling setpoint for fan operation in NCGF
-  parameter "fan_speed_3_power_frac", :default => 1
   parameter "min_limit_type", :default => "FixedMinimum"
   parameter "tstat_cool_temp1", :default => 75['F']
   parameter "tstat_cool_temp2", :default => 85['F']
